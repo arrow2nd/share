@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useState } from "react";
+import { useReducer, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RiQuestionFill } from "react-icons/ri";
@@ -27,6 +27,11 @@ export default function Form(props: FormProps) {
 
   const router = useRouter();
 
+  const updateURLParams = (p: FormProps) => {
+    const url = createShareURL(p);
+    router.replace("?" + url.searchParams.toString());
+  };
+
   useDebounce(
     () => {
       updateURLParams({ ...props, text });
@@ -37,11 +42,6 @@ export default function Form(props: FormProps) {
 
   const disabledShare =
     !props.text || (props.service.instanceVariation && !props.serverDomain);
-
-  const updateURLParams = (p: FormProps) => {
-    const url = createShareURL(p);
-    router.replace("?" + url.searchParams.toString());
-  };
 
   const handleClickCopy = async () => {
     if (disabledShare) {
