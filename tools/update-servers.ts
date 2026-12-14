@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- ts-node で CommonJS として実行するため
 const { writeFileSync } = require("fs");
 
 const fetchServers = async <T>(url: string, f: (json: T) => string[]) => {
